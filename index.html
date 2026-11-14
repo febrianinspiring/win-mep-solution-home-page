@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WIN MEP Solution — Jasa Konstruksi &amp; Maintenance MEP Bali</title>
+
+  <!-- Google Fonts sesuai Brand Guidelines: Montserrat (Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET (Sesuai Brand Guidelines WIN MEP Solution)
+       ========================================================================== */
+    :root {
+      --color-navy: #1B2A38;         /* Deep Slate Navy - Warna Utama */
+      --color-navy-dark: #131E29;    /* Variasi gelap untuk hover/kedalaman */
+      --color-teal: #0D9488;         /* Emerald Toska - Warna Aksen Utama */
+      --color-teal-hover: #0F766E;   /* Emerald Toska hover */
+      --color-teal-bright: #14B8A6;  /* Bright Teal - Aksen Dark Mode */
+      --color-teal-soft: #E6F7F5;    /* Latar highlight kartu layanan */
+      --color-teal-border: #99F6E4;  /* Border halus highlight */
+      --color-bg-white: #FFFFFF;     /* Pure White - Latar Utama */
+      --color-bg-gray: #F4F6F8;      /* Cool Architectural Gray - Latar Sekunder */
+      --color-text: #334155;         /* Charcoal Body Text */
+      --color-text-muted: #64748B;   /* Teks sekunder / meta */
+      --color-border: #E2E8F0;       /* Garis pembatas halus */
+
+      --font-heading: 'Montserrat', Arial, sans-serif;
+      --font-body: 'Inter', Roboto, sans-serif;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 4px 20px rgba(27, 42, 56, 0.05);
+      --shadow-hover: 0 12px 30px rgba(27, 42, 56, 0.10);
+      --transition: all 0.25s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-bg-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container & Section Spacing (Modular untuk Elementor) */
+    .win-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .win-section {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+
+    /* Typography Helpers */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-navy);
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      background-color: var(--color-teal);
+      border-radius: 2px;
+    }
+
+    .section-eyebrow--light {
+      color: #CBD5E1;
+    }
+
+    .section-eyebrow--light::before {
+      background-color: var(--color-teal-bright);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--color-navy);
+    }
+
+    .section-title--light {
+      color: var(--color-bg-white);
+    }
+
+    .text-teal {
+      color: var(--color-teal);
+    }
+
+    .text-teal-bright {
+      color: var(--color-teal-bright);
+    }
+
+    .text-underline-accent {
+      color: var(--color-teal);
+      display: inline-block;
+      border-bottom: 3px solid var(--color-teal);
+      padding-bottom: 2px;
+    }
+
+    /* Buttons (Modular CTA Widgets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-pill {
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 10px 18px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--color-teal);
+      color: var(--color-bg-white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-teal-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(27, 42, 56, 0.35);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: var(--color-bg-white);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--color-bg-white);
+      border-color: var(--color-bg-white);
+      color: var(--color-navy);
+      transform: translateY(-2px);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-teal);
+      transition: var(--transition);
+    }
+
+    .btn-link:hover {
+      color: var(--color-navy);
+      gap: 12px;
+    }
+
+    /* Architectural Dot Grid Background (Mirip PDF Hal. 2-3) */
+    .bg-dot-grid {
+      background-color: var(--color-bg-white);
+      background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+
+    /* ==========================================================================
+       2. SECTION 1: HERO SECTION
+       ========================================================================== */
+    .win-hero-section {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      background-color: var(--color-navy);
+      background-image:
+        linear-gradient(
+          95deg,
+          rgba(27, 42, 56, 0.92) 0%,
+          rgba(27, 42, 56, 0.78) 52%,
+          rgba(13, 148, 136, 0.48) 100%
+        ),
+        url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      padding: 64px 56px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 3.35rem;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--color-bg-white);
+      margin-bottom: 20px;
+    }
+
+    .hero-highlight {
+      color: var(--color-teal-bright);
+      display: inline-block;
+      border-bottom: 4px solid var(--color-teal-bright);
+      padding-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: #E2E8F0;
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       3. SECTION 2: ABOUT US & KEY METRICS + VISUAL SHOWCASE
+       ========================================================================== */
+    .win-about-section {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .about-panel {
+      background-color: var(--color-bg-gray);
+      border-radius: var(--radius-lg);
+      padding: 60px 48px 48px;
+    }
+
+    .about-top-grid {
+      display: grid;
+      grid-template-columns: 180px 1.2fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about-description {
+      margin-top: 18px;
+      margin-bottom: 28px;
+      color: var(--color-text);
+      font-size: 0.975rem;
+      line-height: 1.7;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background-color: var(--color-bg-white);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-navy);
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+      margin-bottom: 10px;
+    }
+
+    .stat-accent {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-teal);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .about-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .about-gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 260px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .about-gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       4. SECTION 3: OUR SERVICES (LAYANAN UTAMA MEP & MAINTENANCE)
+       ========================================================================== */
+    .win-services-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .services-header {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .services-lead {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F6F8 100%);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 248px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #CBD5E1;
+    }
+
+    /* Kartu Unggulan ke-4 (Maintenance MEP - layanan paling laris sesuai Blueprint) */
+    .service-card--featured {
+      background: linear-gradient(135deg, var(--color-teal-soft) 0%, #CCFBF1 100%);
+      border-color: var(--color-teal-border);
+    }
+
+    .service-card--featured:hover {
+      border-color: var(--color-teal-bright);
+    }
+
+    .service-body {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-heading);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-bg-white);
+      background-color: var(--color-teal);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-navy);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    .service-media {
+      position: relative;
+      height: 100%;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-media img {
+      transform: scale(1.05);
+    }
+
+    /* ==========================================================================
+       5. SECTION 4: CORE VALUES & KEUNGGULAN (4x2 GRID)
+       ========================================================================== */
+    .win-values-section {
+      padding-top: 64px;
+      padding-bottom: 72px;
+    }
+
+    .values-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 52px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px 28px;
+    }
+
+    .value-item {
+      text-align: center;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .value-item:hover {
+      background-color: rgba(244, 246, 248, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .value-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-title {
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       6. SECTION 5: PORTOFOLIO PROYEK & KLIEN NYATA
+       ========================================================================== */
+    .win-projects-section {
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    .projects-panel {
+      background-color: var(--color-bg-gray);
+      border-radius: var(--radius-lg);
+      padding: 60px 48px;
+    }
+
+    .projects-header {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .projects-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-bottom: 36px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .project-tab {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      padding-bottom: 8px;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .project-tab--active,
+    .project-tab:hover {
+      color: var(--color-navy);
+      border-bottom-color: var(--color-teal);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--color-bg-white);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-meta {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .project-meta-sep {
+      color: #CBD5E1;
+    }
+
+    .project-thumb {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 16px;
+      background-color: #E2E8F0;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.04);
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .project-scope {
+      font-size: 0.825rem;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    /* ==========================================================================
+       7. SECTION 6: KOMITMEN KEPERCAYAAN, TESTIMONI & CLIENT TRUST STRIP
+       ========================================================================== */
+    .win-testimonial-section {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .testimonial-box {
+      background-color: var(--color-navy);
+      border-radius: var(--radius-lg);
+      padding: 52px 48px;
+      color: var(--color-bg-white);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .quote-card {
+      margin-top: 28px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .quote-text {
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: #F1F5F9;
+      margin-bottom: 24px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quote-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--color-teal);
+      color: var(--color-bg-white);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quote-name {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--color-bg-white);
+    }
+
+    .quote-role {
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    .quote-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding-left: 4px;
+    }
+
+    .quote-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .quote-dot--active {
+      width: 20px;
+      border-radius: 99px;
+      background-color: var(--color-teal-bright);
+    }
+
+    .testimonial-image {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 410px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .testimonial-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Client Logo / Name Strip */
+    .win-clients-strip {
+      padding-top: 36px;
+      padding-bottom: 40px;
+      text-align: center;
+    }
+
+    .clients-caption {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+    }
+
+    .clients-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 28px;
+    }
+
+    .client-mark {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #64748B;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background-color: var(--color-bg-gray);
+      transition: var(--transition);
+    }
+
+    .client-mark:hover {
+      color: var(--color-navy);
+      background-color: #E2E8F0;
+    }
+
+    /* ==========================================================================
+       8. SECTION 7: ARTIKEL & PANDUAN TEKNIS MEP (BLOGS & INSIGHT)
+       ========================================================================== */
+    .win-blog-section {
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+
+    .blog-header {
+      margin-bottom: 36px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .blog-card {
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .blog-thumb {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      height: 210px;
+      margin-bottom: 18px;
+    }
+
+    .blog-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .blog-card:hover .blog-thumb img {
+      transform: scale(1.04);
+    }
+
+    .blog-content {
+      padding: 0 6px 8px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .blog-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-teal);
+      margin-bottom: 8px;
+    }
+
+    .blog-title {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--color-navy);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    /* ==========================================================================
+       9. SECTION 8: BOTTOM CTA BANNER WITH FORM-TO-WHATSAPP
+       ========================================================================== */
+    .win-cta-section {
+      padding-top: 16px;
+      padding-bottom: 48px;
+    }
+
+    .cta-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-navy);
+      background-image:
+        linear-gradient(
+          95deg,
+          #1B2A38 0%,
+          rgba(27, 42, 56, 0.94) 55%,
+          rgba(27, 42, 56, 0.78) 100%
+        ),
+        url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80");
+      background-size: cover;
+      background-position: right center;
+      padding: 56px 48px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--color-bg-white);
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: #CBD5E1;
+      margin-bottom: 26px;
+    }
+
+    .cta-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #E2E8F0;
+    }
+
+    .cta-point-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(20, 184, 166, 0.18);
+      color: var(--color-teal-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Form Card (Modular Elementor Form Widget Equivalent) */
+    .cta-form-card {
+      background-color: var(--color-bg-white);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 45px rgba(10, 18, 28, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .form-header {
+      margin-bottom: 22px;
+    }
+
+    .form-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      font-size: 0.86rem;
+      color: var(--color-text-muted);
+    }
+
+    .win-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+
+    .form-required {
+      color: var(--color-teal);
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--color-navy);
+      background-color: var(--color-bg-gray);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-control::placeholder {
+      color: #94A3B8;
+    }
+
+    .form-control:focus {
+      background-color: var(--color-bg-white);
+      border-color: var(--color-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--color-teal-soft);
+      border: 1px solid var(--color-teal-border);
+      font-size: 0.85rem;
+      color: var(--color-navy);
+      line-height: 1.5;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
+    }
+
+    .form-feedback a {
+      color: var(--color-teal);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 2.65rem;
+      }
+
+      .section-title {
+        font-size: 1.95rem;
+      }
+
+      .about-top-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonial-box {
+        grid-template-columns: 1fr;
+        padding: 40px 32px;
+      }
+
+      .testimonial-image {
+        height: 320px;
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-banner {
+        padding: 44px 32px;
+      }
+
+      .cta-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .win-container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .win-section {
+        padding-top: 32px;
+        padding-bottom: 32px;
+      }
+
+      .hero-banner {
+        padding: 44px 24px;
+        min-height: 460px;
+        border-radius: 16px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.95rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .about-panel,
+      .projects-panel {
+        padding: 36px 20px;
+        border-radius: 16px;
+      }
+
+      .section-title {
+        font-size: 1.65rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 18px 16px;
+      }
+
+      .stat-number {
+        font-size: 1.85rem;
+      }
+
+      .about-gallery {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      .about-gallery-item {
+        height: 200px;
+      }
+
+      .service-card {
+        grid-template-columns: 1fr;
+      }
+
+      .service-media {
+        order: -1;
+        min-height: 190px;
+        height: 190px;
+      }
+
+      .service-body {
+        padding: 24px 20px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .projects-grid,
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-box {
+        padding: 32px 20px;
+        border-radius: 16px;
+      }
+
+      .quote-card {
+        padding: 22px;
+      }
+
+      .quote-text {
+        font-size: 1rem;
+      }
+
+      .testimonial-image {
+        height: 240px;
+      }
+
+      .cta-banner {
+        padding: 36px 20px;
+        border-radius: 16px;
+      }
+
+      .cta-title {
+        font-size: 1.7rem;
+      }
+
+      .cta-form-card {
+        padding: 24px 18px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-control {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SECTION 1: HERO SECTION (Elementor Top Container)
+       ========================================================================= -->
+  <section id="hero" class="win-section win-hero-section">
+    <div class="win-container">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Instalasi &amp; Maintenance MEP
+            <span class="hero-highlight">Presisi &amp; Tepat Waktu</span>
+          </h1>
+          <p class="hero-subtitle">
+            Lebih dari 10 tahun mendampingi proyek konstruksi B2B di seluruh Bali
+            serta layanan perawatan gedung di area Denpasar &amp; Badung dengan
+            standar teknis terjaga dan anggaran fleksibel.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontak" class="btn btn-primary">
+              Konsultasi &amp; Penawaran
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#proyek" class="btn btn-outline-light">
+              Lihat Portofolio Klien
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: ABOUT US, METRICS & SHOWCASE (Elementor Container)
+       ========================================================================= -->
+  <section id="tentang" class="win-section win-about-section">
+    <div class="win-container">
+      <div class="about-panel">
+        <div class="about-top-grid">
+          <div>
+            <span class="section-eyebrow">Tentang Kami</span>
+          </div>
+
+          <div>
+            <h2 class="section-title">
+              Mitra spesialis MEP yang
+              <span class="text-teal">andal, terbuka, &amp; berorientasi hasil.</span>
+            </h2>
+            <p class="about-description">
+              WIN MEP Solution hadir menyelesaikan tantangan teknis Mekanikal,
+              Elektrikal, dan Plumbing baik untuk proyek konstruksi dari nol
+              bersama General Kontraktor di seluruh Bali maupun perawatan rutin
+              vila, toko, rumah tinggal, dan minimarket di Denpasar &amp; Badung.
+            </p>
+            <a href="#kontak" class="btn btn-primary btn-pill">
+              Diskusikan Kebutuhan Anda
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number">
+                10<span class="stat-accent">+</span>
+              </div>
+              <p class="stat-label">Tahun Pengalaman Operasional MEP</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number">
+                3<span class="stat-accent">&nbsp;Pilar</span>
+              </div>
+              <p class="stat-label">Mekanikal, Elektrikal &amp; Plumbing</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number">
+                14<span class="stat-accent">+</span>
+              </div>
+              <p class="stat-label">Klien Resor, Ritel &amp; Korporasi Bali</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-number">
+                100<span class="stat-accent">%</span>
+              </div>
+              <p class="stat-label">Komitmen Garansi Sesuai Perjanjian</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-gallery">
+          <div class="about-gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80"
+              alt="Koordinasi tim teknis MEP WIN MEP Solution di lokasi proyek"
+            />
+          </div>
+          <div class="about-gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?auto=format&fit=crop&w=1000&q=80"
+              alt="Evaluasi gambar kerja teknis dan perencanaan instalasi MEP"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: OUR SERVICES (Elementor Container - Dot Grid)
+       ========================================================================= -->
+  <section id="layanan" class="win-section win-services-section bg-dot-grid">
+    <div class="win-container">
+      <div class="services-header">
+        <span class="section-eyebrow">Layanan Kami</span>
+        <h2 class="section-title">
+          Instalasi terpadu &amp;
+          <span class="text-underline-accent">perawatan gedung MEP</span>
+        </h2>
+        <p class="services-lead">
+          Melayani sub-kontrak proyek konstruksi baru di seluruh area Bali serta
+          maintenance berkala yang responsif di Denpasar &amp; Badung.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service Card 1: Mechanical -->
+        <article class="service-card">
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">Instalasi Mekanikal</h3>
+              <p class="service-desc">
+                Pemasangan sistem tata udara (HVAC/AC), ventilasi gedung, instalasi
+                pompa, serta perangkat mekanikal proyek sesuai spesifikasi teknis.
+              </p>
+            </div>
+            <a href="#kontak" class="btn-link" data-service="Instalasi Mekanikal (HVAC / Pompa / Ventilasi)">
+              Konsultasi Layanan <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80"
+              alt="Layanan instalasi mekanikal dan tata udara gedung"
+            />
+          </div>
+        </article>
+
+        <!-- Service Card 2: Electrical -->
+        <article class="service-card">
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">Instalasi Elektrikal</h3>
+              <p class="service-desc">
+                Pekerjaan panel distribusi listrik, jaringan kabel terstruktur,
+                sistem pencahayaan komersial maupun hunian yang aman dan rapi.
+              </p>
+            </div>
+            <a href="#kontak" class="btn-link" data-service="Instalasi Elektrikal (Panel & Kelistrikan)">
+              Konsultasi Layanan <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1615774925655-a0e97fc85c14?auto=format&fit=crop&w=900&q=80"
+              alt="Instalasi panel dan sistem kelistrikan bangunan"
+            />
+          </div>
+        </article>
+
+        <!-- Service Card 3: Plumbing -->
+        <article class="service-card">
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">Instalasi Plumbing</h3>
+              <p class="service-desc">
+                Instalasi jaringan pipa air bersih, saluran pembuangan air kotor,
+                drainase, dan perlengkapan sanitasi berstandar mutu tinggi.
+              </p>
+            </div>
+            <a href="#kontak" class="btn-link" data-service="Instalasi Plumbing (Pipa Air Bersih / Kotor)">
+              Konsultasi Layanan <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1695651832926-66591245a88c?auto=format&fit=crop&w=900&q=80"
+              alt="Sistem perpipaan dan instalasi plumbing gedung"
+            />
+          </div>
+        </article>
+
+        <!-- Service Card 4: Building Maintenance MEP (Featured Highlight Card) -->
+        <article class="service-card service-card--featured">
+          <div class="service-body">
+            <div>
+              <span class="service-badge">Layanan Unggulan · B2C</span>
+              <h3 class="service-title">Maintenance Building MEP</h3>
+              <p class="service-desc">
+                Perawatan rutin dan perbaikan cepat MEP untuk vila, toko, rumah
+                tinggal, dan minimarket di Denpasar &amp; Badung dengan biaya fleksibel.
+              </p>
+            </div>
+            <a href="#kontak" class="btn-link" data-service="Maintenance Building MEP (Denpasar & Badung)">
+              Jadwalkan Survei <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=900&q=80"
+              alt="Layanan perawatan dan perbaikan MEP vila serta properti komersial"
+            />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: CORE VALUES & KEUNGGULAN (Elementor 4x2 Icon Grid)
+       ========================================================================= -->
+  <section id="keunggulan" class="win-section win-values-section bg-dot-grid">
+    <div class="win-container">
+      <div class="values-header">
+        <span class="section-eyebrow">Keunggulan &amp; Nilai Inti</span>
+        <h2 class="section-title">
+          Kualitas dibangun melalui
+          <span class="text-teal">komitmen &amp; presisi</span>
+        </h2>
+      </div>
+
+      <div class="values-grid">
+        <!-- Item 1 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#1B2A38"></path>
+              <path d="M9 12l2 2 4-4" stroke="#0D9488"></path>
+            </svg>
+          </div>
+          <h3 class="value-title">Sesuai Spesifikasi Teknis</h3>
+          <p class="value-desc">
+            Jaminan mutu pekerjaan mengikuti standar teknis agar sistem aman
+            dan tahan lama, bukan sekadar asal murah.
+          </p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" stroke="#1B2A38"></circle>
+              <polyline points="12 7 12 12 15.5 14" stroke="#0D9488"></polyline>
+            </svg>
+          </div>
+          <h3 class="value-title">Disiplin Time Schedule</h3>
+          <p class="value-desc">
+            Pengerjaan tepat waktu sesuai jadwal proyek sehingga target serah
+            terima General Kontraktor tetap terjaga.
+          </p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2" stroke="#1B2A38"></rect>
+              <circle cx="12" cy="12" r="2.5" stroke="#0D9488"></circle>
+              <path d="M7 12h.01M17 12h.01" stroke="#0D9488"></path>
+            </svg>
+          </div>
+          <h3 class="value-title">Fleksibilitas Budgeting</h3>
+          <p class="value-desc">
+            Terbuka menyesuaikan opsi teknis dan anggaran klien agar tetap
+            kompetitif tanpa mengorbankan standar fungsi.
+          </p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#1B2A38"></path>
+              <polyline points="14 2 14 8 20 8" stroke="#1B2A38"></polyline>
+              <path d="M9 15l2 2 4-4" stroke="#0D9488"></path>
+            </svg>
+          </div>
+          <h3 class="value-title">Komitmen &amp; Garansi</h3>
+          <p class="value-desc">
+            Bertanggung jawab penuh atas hasil instalasi serta memberikan
+            garansi pekerjaan sesuai kesepakatan awal.
+          </p>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#1B2A38"></path>
+              <path d="M8 10h8M8 13h5" stroke="#0D9488"></path>
+            </svg>
+          </div>
+          <h3 class="value-title">Humble &amp; Open-Minded</h3>
+          <p class="value-desc">
+            Komunikasi ramah, mudah diajak berdiskusi, dan terbuka mencari solusi
+            terbaik atas kendala di lapangan.
+          </p>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" stroke="#1B2A38"></circle>
+              <circle cx="12" cy="12" r="4" stroke="#0D9488"></circle>
+              <circle cx="12" cy="12" r="1" fill="#0D9488" stroke="none"></circle>
+            </svg>
+          </div>
+          <h3 class="value-title">Orientasi pada Hasil</h3>
+          <p class="value-desc">
+            Fokus menuntaskan pekerjaan secara rapi, terukur, dan memastikan
+            seluruh instalasi bekerja optimal.
+          </p>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#1B2A38"></path>
+              <circle cx="5.5" cy="18.5" r="1.5" stroke="#0D9488"></circle>
+            </svg>
+          </div>
+          <h3 class="value-title">Peralatan Kerja Lengkap</h3>
+          <p class="value-desc">
+            Didukung ketersediaan alat kerja teknis yang memadai untuk eksekusi
+            proyek skala kecil hingga komersial.
+          </p>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="#0D9488"></polygon>
+            </svg>
+          </div>
+          <h3 class="value-title">Efisiensi Waktu &amp; Biaya</h3>
+          <p class="value-desc">
+            Perencanaan teknis yang tepat sasaran membantu mencegah pengerjaan
+            ulang serta menekan biaya perawatan properti.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: PORTOFOLIO PROYEK & KLIEN (Elementor Container)
+       ========================================================================= -->
+  <section id="proyek" class="win-section win-projects-section">
+    <div class="win-container">
+      <div class="projects-panel">
+        <div class="projects-header">
+          <span class="section-eyebrow">Portofolio Klien</span>
+          <h2 class="section-title">
+            Rekam jejak instalasi &amp; maintenance untuk berbagai sektor di Bali.
+          </h2>
+        </div>
+
+        <!-- Filter Kategori Visual (Siap dihubungkan ke Elementor Portfolio/Tabs Widget) -->
+        <div class="projects-tabs" role="tablist" aria-label="Kategori Portofolio">
+          <a href="#proyek" class="project-tab project-tab--active">Semua Sektor</a>
+          <a href="#proyek" class="project-tab">Resor &amp; Vila</a>
+          <a href="#proyek" class="project-tab">Ritel &amp; Komersial</a>
+          <a href="#proyek" class="project-tab">Industri &amp; Mitra B2B</a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Resor &amp; Hospitality</span>
+              <span class="project-meta-sep">|</span>
+              <span>Nusa Penida</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80"
+                alt="Nusa Penida Beach Resort - Klien WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Nusa Penida Beach Resort</h3>
+            <p class="project-scope">Pekerjaan Sistem MEP Hospitality</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Hospitality &amp; Vila</span>
+              <span class="project-meta-sep">|</span>
+              <span>Nusa Penida</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1777502036441-6f7f328924ca?auto=format&fit=crop&w=800&q=80"
+                alt="The Mesare Penida - Klien WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">The Mesare Penida</h3>
+            <p class="project-scope">Instalasi &amp; Dukungan Teknis MEP</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Industri &amp; Pabrik</span>
+              <span class="project-meta-sep">|</span>
+              <span>Bali</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+                alt="Balimoon Factory - Klien WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Balimoon Factory</h3>
+            <p class="project-scope">Pekerjaan MEP Fasilitas Industri</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Ritel Supermarket</span>
+              <span class="project-meta-sep">|</span>
+              <span>Bali</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80"
+                alt="Pepito & M Mart - Klien Ritel WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Pepito &amp; M Mart</h3>
+            <p class="project-scope">Instalasi &amp; Maintenance Ritel</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Akomodasi &amp; Suites</span>
+              <span class="project-meta-sep">|</span>
+              <span>Bali</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1771293549382-62829fad8f2d?auto=format&fit=crop&w=800&q=80"
+                alt="Vihan Suites - Klien WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Vihan Suites</h3>
+            <p class="project-scope">Pekerjaan MEP Akomodasi</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Private Villa</span>
+              <span class="project-meta-sep">|</span>
+              <span>Denpasar &amp; Badung</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                alt="Eureka Villa - Klien Vila WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Eureka Villa</h3>
+            <p class="project-scope">Instalasi &amp; Perawatan MEP Vila</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Toko &amp; Komersial</span>
+              <span class="project-meta-sep">|</span>
+              <span>Bali</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1664041268882-2671b0250379?auto=format&fit=crop&w=800&q=80"
+                alt="Kartika Elektronik Bali & Hika Butik - Klien WIN MEP Solution"
+              />
+            </div>
+            <h3 class="project-title">Kartika Elektronik Bali</h3>
+            <p class="project-scope">MEP Gedung Toko &amp; Komersial</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Project 8 -->
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Mitra Proyek B2B</span>
+              <span class="project-meta-sep">|</span>
+              <span>Seluruh Bali</span>
+            </div>
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1549637642-90187f64f420?auto=format&fit=crop&w=800&q=80"
+                alt="PT. Karsa Prabala - Mitra Subkontraktor MEP"
+              />
+            </div>
+            <h3 class="project-title">PT. Karsa Prabala</h3>
+            <p class="project-scope">Kemitraan Sub-Kon Proyek Konstruksi</p>
+            <a href="#kontak" class="btn-link">
+              Tanya Proyek Serupa <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: KEPERCAYAAN KLIEN, SLOT TESTIMONI & DAFTAR KLIEN
+       ========================================================================= -->
+  <section id="kepercayaan" class="win-section win-testimonial-section">
+    <div class="win-container">
+      <div class="testimonial-box">
+        <div>
+          <span class="section-eyebrow section-eyebrow--light">Jaminan &amp; Kepercayaan</span>
+          <h2 class="section-title section-title--light">
+            Membangun Kepercayaan,
+            <span class="text-teal-bright">Menjaga Kualitas &amp; Garansi</span>
+          </h2>
+
+          <div class="quote-card">
+            <p class="quote-text">
+              &ldquo;Setiap pekerjaan instalasi maupun maintenance MEP kami
+              kerjakan sesuai spesifikasi teknis, disiplin jadwal, serta
+              dilengkapi garansi pekerjaan sesuai perjanjian awal agar mitra
+              General Kontraktor dan pemilik properti merasa 100% aman.&rdquo;
+            </p>
+            <div class="quote-author">
+              <div class="quote-avatar" aria-hidden="true">W</div>
+              <div>
+                <div class="quote-name">KOMITMEN MUTU WIN MEP SOLUTION</div>
+                <div class="quote-role">
+                  Standar Layanan &amp; Slot Testimoni Klien (Siap diisi ulasan mitra)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-dots" aria-hidden="true">
+            <span class="quote-dot quote-dot--active"></span>
+            <span class="quote-dot"></span>
+            <span class="quote-dot"></span>
+            <span class="quote-dot"></span>
+          </div>
+        </div>
+
+        <div class="testimonial-image">
+          <img
+            src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80"
+            alt="Tim teknis WIN MEP Solution memastikan standar keselamatan dan presisi kerja"
+          />
+        </div>
+      </div>
+
+      <!-- Client Trust Strip (Seluruh klien nyata dari Marketing Blueprint) -->
+      <div class="win-clients-strip">
+        <p class="clients-caption">
+          Dipercaya oleh berbagai perusahaan, jaringan ritel, resor, vila, dan mitra teknik di Bali
+        </p>
+        <div class="clients-list">
+          <span class="client-mark">PEPITO</span>
+          <span class="client-mark">M MART</span>
+          <span class="client-mark">BALIMOON FACTORY</span>
+          <span class="client-mark">NUSA PENIDA BEACH RESORT</span>
+          <span class="client-mark">THE MESARE PENIDA</span>
+          <span class="client-mark">KARTIKA ELEKTRONIK BALI</span>
+          <span class="client-mark">HIKA BUTIK</span>
+          <span class="client-mark">VIHAN SUITES</span>
+          <span class="client-mark">EUREKA VILLA</span>
+          <span class="client-mark">KAMPUNG 168</span>
+          <span class="client-mark">KOS 168</span>
+          <span class="client-mark">PT. KARSA PRABALA</span>
+          <span class="client-mark">CV LINTAS DAYA</span>
+          <span class="client-mark">CV RINJANI TEKNIK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: ARTIKEL & PANDUAN TEKNIS MEP (BLOGS & INSIGHT)
+       ========================================================================= -->
+  <section id="edukasi" class="win-section win-blog-section">
+    <div class="win-container">
+      <div class="blog-header">
+        <span class="section-eyebrow">Wawasan &amp; Edukasi</span>
+        <h2 class="section-title">
+          Artikel &amp; <span class="text-teal">Panduan Teknis MEP</span>
+        </h2>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Article 1 -->
+        <article class="blog-card">
+          <div class="blog-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1768321903836-de712f966a25?auto=format&fit=crop&w=800&q=80"
+              alt="Instalasi jaringan pipa dan kabel MEP pada proyek konstruksi baru"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">Proyek Konstruksi B2B · Spesifikasi</div>
+            <h3 class="blog-title">
+              Pentingnya Kepatuhan Spesifikasi Teknis MEP Sejak Tahap Awal Proyek
+            </h3>
+            <div>
+              <a href="#kontak" class="btn btn-primary btn-sm btn-pill">
+                Baca Selengkapnya <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="blog-card">
+          <div class="blog-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80"
+              alt="Perawatan sistem MEP pada hunian dan vila modern di Bali"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">Maintenance B2C · Denpasar &amp; Badung</div>
+            <h3 class="blog-title">
+              Panduan Jadwal Maintenance MEP Rutin untuk Vila, Toko, dan Hunian
+            </h3>
+            <div>
+              <a href="#kontak" class="btn btn-primary btn-sm btn-pill">
+                Baca Selengkapnya <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="blog-card">
+          <div class="blog-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=800&q=80"
+              alt="Pengukuran keamanan panel listrik dengan standar instalasi tepat"
+            />
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">Efisiensi &amp; Budgeting · Tips Klien</div>
+            <h3 class="blog-title">
+              Cara Mengoptimalkan Anggaran MEP Tanpa Mengorbankan Standar Keamanan
+            </h3>
+            <div>
+              <a href="#kontak" class="btn btn-primary btn-sm btn-pill">
+                Baca Selengkapnya <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: CTA SECTION DENGAN FORM TERHUBUNG LANGSUNG KE WHATSAPP
+       ========================================================================= -->
+  <section id="kontak" class="win-section win-cta-section">
+    <div class="win-container">
+      <div class="cta-banner">
+        <div class="cta-grid">
+          <!-- Kolom Kiri: Ajakan & Poin Jaminan -->
+          <div>
+            <span class="section-eyebrow section-eyebrow--light">Konsultasi &amp; Penawaran</span>
+            <h2 class="cta-title">
+              Konsultasi Bersama<br />
+              <span class="text-teal-bright">Spesialis MEP Bali</span>
+            </h2>
+            <p class="cta-subtitle">
+              Lengkapi formulir singkat di samping untuk kebutuhan proyek
+              konstruksi di seluruh Bali maupun layanan maintenance rutin di
+              Denpasar &amp; Badung. Data Anda langsung terhubung ke tim kami
+              melalui WhatsApp.
+            </p>
+            <ul class="cta-points">
+              <li class="cta-point">
+                <span class="cta-point-icon" aria-hidden="true">&#10003;</span>
+                <span>Pekerjaan terukur sesuai spesifikasi teknis &amp; time schedule</span>
+              </li>
+              <li class="cta-point">
+                <span class="cta-point-icon" aria-hidden="true">&#10003;</span>
+                <span>Opsi anggaran fleksibel untuk mitra B2B maupun pemilik properti</span>
+              </li>
+              <li class="cta-point">
+                <span class="cta-point-icon" aria-hidden="true">&#10003;</span>
+                <span>Didukung garansi pekerjaan sesuai perjanjian awal</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom Kanan: Form Prospek Terhubung Langsung ke WhatsApp -->
+          <div class="cta-form-card">
+            <div class="form-header">
+              <h3 class="form-title">Formulir Konsultasi &amp; Survei MEP</h3>
+              <p class="form-subtitle">
+                Isi data berikut, lalu Anda akan diarahkan langsung ke WhatsApp resmi kami.
+              </p>
+            </div>
+
+            <form id="win-wa-form" class="win-form" data-wa-number="6280000000000">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wa-nama" class="form-label">
+                    Nama / Perusahaan <span class="form-required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="wa-nama"
+                    name="nama"
+                    class="form-control"
+                    placeholder="Contoh: Bpk. Made / PT. Karya Bali"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="wa-telepon" class="form-label">
+                    No. WhatsApp Aktif <span class="form-required">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="wa-telepon"
+                    name="telepon"
+                    class="form-control"
+                    placeholder="0812-xxxx-xxxx"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="wa-layanan" class="form-label">
+                    Kebutuhan Layanan <span class="form-required">*</span>
+                  </label>
+                  <select id="wa-layanan" name="layanan" class="form-control" required>
+                    <option value="">Pilih jenis layanan...</option>
+                    <option value="Proyek Konstruksi Baru (Sub-Kon MEP - Seluruh Bali)">
+                      Proyek Konstruksi Baru (Sub-Kon MEP)
+                    </option>
+                    <option value="Maintenance Building MEP (Denpasar & Badung)">
+                      Maintenance Building MEP (Vila/Toko/Rumah)
+                    </option>
+                    <option value="Instalasi Mekanikal (HVAC / Pompa / Ventilasi)">
+                      Instalasi Mekanikal
+                    </option>
+                    <option value="Instalasi Elektrikal (Panel & Kelistrikan)">
+                      Instalasi Elektrikal
+                    </option>
+                    <option value="Instalasi Plumbing (Pipa Air Bersih / Kotor)">
+                      Instalasi Plumbing
+                    </option>
+                    <option value="Konsultasi & Penawaran Anggaran">
+                      Lainnya / Konsultasi Anggaran
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="wa-lokasi" class="form-label">
+                    Lokasi Proyek / Properti <span class="form-required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="wa-lokasi"
+                    name="lokasi"
+                    class="form-control"
+                    placeholder="Denpasar, Badung, Canggu, dll."
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="wa-pesan" class="form-label">
+                  Detail Kebutuhan / Estimasi Jadwal
+                </label>
+                <textarea
+                  id="wa-pesan"
+                  name="pesan"
+                  class="form-control"
+                  placeholder="Ceritakan singkat lingkup pekerjaan MEP atau kendala properti Anda..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Kirim &amp; Terhubung ke WhatsApp
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <p class="form-note">
+                Ringkasan isian formulir akan otomatis terformat di kolom chat WhatsApp Anda.
+              </p>
+
+              <div id="win-form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script Ringan Pengarah Form Prospek ke WhatsApp -->
+  <script>
+    (function () {
+      var form = document.getElementById("win-wa-form");
+      var layananSelect = document.getElementById("wa-layanan");
+      var feedbackBox = document.getElementById("win-form-feedback");
+
+      // Isi otomatis pilihan layanan jika prospek mengklik CTA dari kartu layanan
+      var serviceLinks = document.querySelectorAll("[data-service]");
+      serviceLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          var selectedService = link.getAttribute("data-service");
+          if (layananSelect && selectedService) {
+            layananSelect.value = selectedService;
+          }
+        });
+      });
+
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          var waNumber = form.getAttribute("data-wa-number") || "6280000000000";
+          var nama = document.getElementById("wa-nama").value.trim();
+          var telepon = document.getElementById("wa-telepon").value.trim();
+          var layanan = layananSelect.value.trim();
+          var lokasi = document.getElementById("wa-lokasi").value.trim();
+          var pesan = document.getElementById("wa-pesan").value.trim() || "-";
+
+          var message =
+            "Halo WIN MEP Solution, saya ingin berkonsultasi mengenai layanan MEP:\n\n" +
+            "• Nama / Perusahaan: " + nama + "\n" +
+            "• No. WhatsApp: " + telepon + "\n" +
+            "• Kebutuhan Layanan: " + layanan + "\n" +
+            "• Lokasi Proyek/Properti: " + lokasi + "\n" +
+            "• Detail Kebutuhan: " + pesan + "\n\n" +
+            "Mohon informasi jadwal diskusi atau survei lebih lanjut. Terima kasih.";
+
+          var waUrl = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(message);
+
+          // Tampilkan pesan konfirmasi sekaligus tautan langsung (aman jika popup diblokir browser)
+          if (feedbackBox) {
+            feedbackBox.innerHTML =
+              "Data konsultasi Anda siap dikirim. Jika jendela WhatsApp tidak terbuka otomatis, silakan " +
+              '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer">klik di sini untuk membuka WhatsApp</a>.';
+            feedbackBox.classList.add("is-visible");
+          }
+
+          var openedWindow = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!openedWindow) {
+            window.location.href = waUrl;
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
