@@ -28,7 +28,7 @@
       --color-bg-white: #FFFFFF;     /* Pure White - Latar Utama */
       --color-bg-gray: #F4F6F8;      /* Cool Architectural Gray - Latar Sekunder */
       --color-text: #334155;         /* Charcoal Body Text */
-      --color-text-muted: #64748B;   /* Teks sekunder / meta */
+      --color-text-muted: #475569;   /* Teks sekunder / meta */
       --color-border: #E2E8F0;       /* Garis pembatas halus */
 
       --font-heading: 'Montserrat', Arial, sans-serif;
@@ -512,9 +512,9 @@
     }
 
     .values-header {
-      text-align: center;
+      text-align: left;
       max-width: 640px;
-      margin: 0 auto 52px;
+      margin: 0 0 40px;
     }
 
     .values-grid {
@@ -524,24 +524,26 @@
     }
 
     .value-item {
-      text-align: center;
-      padding: 16px 12px;
-      border-radius: var(--radius-md);
+      text-align: left;
+      padding: 24px 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
       transition: var(--transition);
     }
 
     .value-item:hover {
-      background-color: rgba(244, 246, 248, 0.85);
+      border-color: var(--color-teal-border);
       transform: translateY(-2px);
     }
 
     .value-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 16px;
+      width: 40px;
+      height: 40px;
+      margin: 0 0 16px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     .value-title {
@@ -1268,6 +1270,20 @@
         font-size: 16px;
       }
     }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--color-teal);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1317,7 +1333,7 @@
           <div>
             <h2 class="section-title">
               Mitra spesialis MEP yang
-              <span class="text-teal">andal, terbuka, &amp; berorientasi hasil.</span>
+              <span class="text-teal">presisi dan tepat jadwal.</span>
             </h2>
             <p class="about-description">
               WIN MEP Solution hadir menyelesaikan tantangan teknis Mekanikal,
@@ -1644,15 +1660,15 @@
 
         <!-- Filter Kategori Visual (Siap dihubungkan ke Elementor Portfolio/Tabs Widget) -->
         <div class="projects-tabs" role="tablist" aria-label="Kategori Portofolio">
-          <a href="#proyek" class="project-tab project-tab--active">Semua Sektor</a>
-          <a href="#proyek" class="project-tab">Resor &amp; Vila</a>
-          <a href="#proyek" class="project-tab">Ritel &amp; Komersial</a>
-          <a href="#proyek" class="project-tab">Industri &amp; Mitra B2B</a>
+          <a href="#proyek" class="project-tab project-tab--active" data-filter="all">Semua Sektor</a>
+          <a href="#proyek" class="project-tab" data-filter="hospitality">Resor &amp; Vila</a>
+          <a href="#proyek" class="project-tab" data-filter="ritel">Ritel &amp; Komersial</a>
+          <a href="#proyek" class="project-tab" data-filter="industri">Industri &amp; Mitra B2B</a>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <article class="project-card">
+          <article class="project-card" data-category="hospitality">
             <div class="project-meta">
               <span>Resor &amp; Hospitality</span>
               <span class="project-meta-sep">|</span>
@@ -1672,7 +1688,7 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="project-card">
+          <article class="project-card" data-category="hospitality">
             <div class="project-meta">
               <span>Hospitality &amp; Vila</span>
               <span class="project-meta-sep">|</span>
@@ -1692,7 +1708,7 @@
           </article>
 
           <!-- Project 3 -->
-          <article class="project-card">
+          <article class="project-card" data-category="industri">
             <div class="project-meta">
               <span>Industri &amp; Pabrik</span>
               <span class="project-meta-sep">|</span>
@@ -1712,7 +1728,7 @@
           </article>
 
           <!-- Project 4 -->
-          <article class="project-card">
+          <article class="project-card" data-category="ritel">
             <div class="project-meta">
               <span>Ritel Supermarket</span>
               <span class="project-meta-sep">|</span>
@@ -1732,7 +1748,7 @@
           </article>
 
           <!-- Project 5 -->
-          <article class="project-card">
+          <article class="project-card" data-category="hospitality">
             <div class="project-meta">
               <span>Akomodasi &amp; Suites</span>
               <span class="project-meta-sep">|</span>
@@ -1752,7 +1768,7 @@
           </article>
 
           <!-- Project 6 -->
-          <article class="project-card">
+          <article class="project-card" data-category="hospitality">
             <div class="project-meta">
               <span>Private Villa</span>
               <span class="project-meta-sep">|</span>
@@ -1772,7 +1788,7 @@
           </article>
 
           <!-- Project 7 -->
-          <article class="project-card">
+          <article class="project-card" data-category="ritel">
             <div class="project-meta">
               <span>Toko &amp; Komersial</span>
               <span class="project-meta-sep">|</span>
@@ -1792,7 +1808,7 @@
           </article>
 
           <!-- Project 8 -->
-          <article class="project-card">
+          <article class="project-card" data-category="industri">
             <div class="project-meta">
               <span>Mitra Proyek B2B</span>
               <span class="project-meta-sep">|</span>
@@ -1840,18 +1856,13 @@
               <div>
                 <div class="quote-name">KOMITMEN MUTU WIN MEP SOLUTION</div>
                 <div class="quote-role">
-                  Standar Layanan &amp; Slot Testimoni Klien (Siap diisi ulasan mitra)
+                  Standar Operasional &amp; Garansi Kerja · Seluruh Bali
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="quote-dots" aria-hidden="true">
-            <span class="quote-dot quote-dot--active"></span>
-            <span class="quote-dot"></span>
-            <span class="quote-dot"></span>
-            <span class="quote-dot"></span>
-          </div>
+
         </div>
 
         <div class="testimonial-image">
@@ -2117,6 +2128,25 @@
   <!-- Script Ringan Pengarah Form Prospek ke WhatsApp -->
   <script>
     (function () {
+      // Filter Portofolio Proyek
+      var projectTabs = document.querySelectorAll(".project-tab[data-filter]");
+      var projectCards = document.querySelectorAll(".project-card[data-category]");
+      projectTabs.forEach(function (tab) {
+        tab.addEventListener("click", function (e) {
+          e.preventDefault();
+          var filter = tab.getAttribute("data-filter") || "all";
+          projectTabs.forEach(function (t) { t.classList.remove("project-tab--active"); });
+          tab.classList.add("project-tab--active");
+          projectCards.forEach(function (card) {
+            if (filter === "all" || card.getAttribute("data-category") === filter) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
       var form = document.getElementById("win-wa-form");
       var layananSelect = document.getElementById("wa-layanan");
       var feedbackBox = document.getElementById("win-form-feedback");
